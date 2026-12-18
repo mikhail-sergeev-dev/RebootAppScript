@@ -1,5 +1,7 @@
 # RebootAppScript
 
+[![Tests](https://github.com/mikhail-sergeev-dev/RebootAppScript/actions/workflows/tests.yml/badge.svg)](https://github.com/mikhail-sergeev-dev/RebootAppScript/actions/workflows/tests.yml)
+
 Ежедневный перезапуск приложения **«Ассистент»** (или любого другого `.exe`) по расписанию.
 Скрипт запускается вместе с Windows, работает в фоне без окна консоли, сам завершает
 приложение, выдерживает паузу и запускает его снова. Все действия пишутся в лог.
@@ -241,6 +243,16 @@ logs\                    логи (создаётся автоматически
 ---
 
 ## Для разработчика
+
+Запуск тестов:
+
+```bat
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+Тесты проверяют разбор `target_time`, валидацию конфигурации, расчёт следующего запуска
+и форматирование времени. Для запуска нужен Python 3.8+; на CI используется Windows.
 
 Прямые команды `script.py`:
 
